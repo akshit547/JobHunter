@@ -178,6 +178,7 @@ async function extractShared(text) {
     m.classList.add("wide");
     m.innerHTML = shareCard(r);
     m._extracted = r;
+    chatEl.scrollTop = chatEl.scrollHeight;
   } catch (err) { m.innerHTML = "⚠️ " + esc(err.message); }
 }
 

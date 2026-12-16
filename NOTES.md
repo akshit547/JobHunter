@@ -70,3 +70,17 @@ Decisions made without asking (per the brief). Newest phase at the bottom.
 - Hard filters (city/remote/level/company) are applied before ranking — a "Pune" query never returns Delhi jobs.
 - Attribution for aggregator results is returned with every chat answer and shown under the cards.
 - Chat history keeps the last 100 messages.
+
+## Phase 5 — tracker, deadlines, follow-ups, referrals
+- Pipeline `saved → applied → oa → interview → offer`, `rejected` from any stage (`app/tracker.py`).
+- Moving to applied (or any active stage) stamps `applied_at` and sets `follow_up_at = today + 7`.
+  "Followed up ✓" pushes it another 7 days; offer/rejected clear it. Every change is logged in `events`.
+- Home shows a reminder banner: deadlines within 3 days (or missed in the last 2) for jobs still *saved*, and due follow-ups.
+  The chat also answers "my deadlines" / "follow ups".
+- Saving the same job twice returns the existing tracker entry.
+- Referrals tab = contacts CRUD with status (to contact / asked / referred / no response); shared posts add contacts
+  automatically; duplicates detected by email or profile URL. Drafting messages is Phase 2 (later), by design.
+- Prep tab shows a placeholder for the later phase plus "skills to learn next" (most frequent missing skills across your
+  top-40 matching jobs), since that data already exists.
+- Verified in a headless browser at 390×844: resume upload → refresh → chat search → save → share-post extract → save →
+  Applications / Referrals / Prep; no console errors; service worker registers; install prompt fires.

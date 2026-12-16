@@ -123,3 +123,7 @@ dialog label { display: block; font-size: .8rem; color: var(--muted); margin: 10
 }
 a.ghost { display: inline-block; border-radius: 12px; padding: 4px 10px; font-size: .78rem; border: 1px solid var(--line);
   background: var(--surface2); color: var(--text); text-decoration: none; }
+#quick-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+#quick-chips::-webkit-scrollbar { display: none; }
+.status { align-self: flex-start; white-space: nowrap; flex: none; }
+select { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; color: var(--text); }

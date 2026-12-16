@@ -156,7 +156,11 @@ def respond(message: str) -> dict[str, Any]:
     if not results:
         reply = f"No {_describe(f)} found in the {jobsmod.count()} stored jobs. Try fewer filters, or refresh jobs."
     else:
-        reply = f"Found {total} {_describe(f)}. Here are the top {len(results)}, ranked by fit:"
+        what = _describe(f)
+        if total == 1:
+            what = re.sub(r"^(internships|fresher roles|roles)", lambda mm: {"internships": "internship", "fresher roles": "fresher role", "roles": "role"}[mm.group(1)], what)
+        reply = (f"Found {total} {what}. Here are the top {len(results)}, ranked by fit:" if total > len(results)
+                 else f"Found {total} {what}, ranked by fit:")
         summary = _llm_summary(message, results)
         if summary:
             reply += "\n" + summary

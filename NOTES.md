@@ -100,3 +100,14 @@ Decisions made without asking (per the brief). Newest phase at the bottom.
   matched/(mentioned+1.5) so a posting naming one skill you have isn't a "perfect" skills match. Postings with no
   technical skills now score 0.2 on skills instead of a neutral 0.5. Chat queries also expand a few synonyms
   (backend → server/api/SDE, …) at half weight.
+
+## Final checks and what is NOT verified
+- Fresh `git clone` → `JOBPILOT_LITE=1 ./run.sh test`: venv created, deps installed, `.env` created, 40 tests pass.
+  `./run.sh` then serves the app and a live refresh works.
+- Server binds to `127.0.0.1` by default (no auth); `HOST=0.0.0.0` opts into LAN access.
+- **Not verified in this build environment** (network/keys unavailable here; code paths are covered by mocked tests):
+  - sentence-transformers backend (PyTorch + model download from Hugging Face were blocked) → the lite embedding
+    backend was used for all live testing. `run.sh` installs it by default on your machine.
+  - Adzuna and Jooble live calls (no keys) and live LLM calls for every provider (no keys). Mock mode was used.
+  - Android share-sheet flow on a real phone (verified: manifest `share_target`, `/share-target` redirect, chat prefill).
+- Remotive returned only ~24 jobs for software-dev+data at fetch time; that is the API's current volume, not a bug.

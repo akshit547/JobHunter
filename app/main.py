@@ -16,6 +16,7 @@ from .routers import share as share_router
 from .routers import tracker as tracker_router
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+logging.getLogger("httpx").setLevel(logging.WARNING)
 STATIC = config.ROOT / "static"
 
 

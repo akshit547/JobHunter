@@ -81,3 +81,12 @@ def test_history_and_skill_gaps(loaded):
 def test_share_extract_includes_match(loaded):
     r = loaded.post("/api/share/extract", json={"text": "We're hiring Python interns at Acme in Pune. Skills: Python, Kubernetes. Apply by 30 Dec."}).json()
     assert r["match"] and "Kubernetes" in r["match"]["missing_skills"]
+
+
+def test_thin_non_tech_posting_does_not_outrank_real_fit(loaded):
+    hr = {"title": "Graduate HR Generalist", "level": "entry", "location": "Remote", "remote": True,
+          "description": "Support recruiting. Familiarity with operating systems is a plus."}
+    sde = {"title": "SDE I", "level": "entry", "location": "Bengaluru",
+           "description": "Java, Python, SQL, REST APIs, Docker, Git, data structures, AWS"}
+    assert matching.score(sde)["score"] > matching.score(hr)["score"] + 10
+    assert "Title fits your target roles" in matching.score(sde)["reasons"]

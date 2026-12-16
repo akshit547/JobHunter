@@ -84,3 +84,19 @@ Decisions made without asking (per the brief). Newest phase at the bottom.
   top-40 matching jobs), since that data already exists.
 - Verified in a headless browser at 390×844: resume upload → refresh → chat search → save → share-post extract → save →
   Applications / Referrals / Prep; no console errors; service worker registers; install prompt fires.
+
+## Live verification (after network access was granted)
+- `scripts/verify_companies.py` hit every board in `companies.yaml`. Of the first 102 candidates, 45 were live with India
+  openings; many guessed tokens 404'd (e.g. Postman, PhonePe, BrowserStack use other boards). A second probe found 15 more.
+  **companies.yaml now holds 60 employers, all verified** (board live + ≥1 India-located job on 2026-12-16); 404 and
+  zero-India boards were removed rather than kept as noise. Re-run the script any time; it rewrites `verified/note/checked`.
+- SmartRecruiters returns HTTP 200 with zero jobs for unknown company ids, so "reachable" alone never counts as verified.
+- First live refresh: ~9,900 postings fetched from 7 keyless sources in ~32 s → 39 India intern/entry roles after filters
+  (Adzuna/Jooble skipped: no keys). Second refresh served entirely from cache.
+- **SmartRecruiters `experienceLevel` is unreliable** (managers tagged `entry_level`, specialists tagged `associate`), so
+  for that source only `internship` and clearly senior labels are trusted; entry-level must come from the title.
+- **Ranking fixes from real data**: an HR internship outranked SDE roles for a backend resume. Added a *role fit*
+  component (title vs target roles, with synonyms like SDE↔software engineer) and changed skill coverage to
+  matched/(mentioned+1.5) so a posting naming one skill you have isn't a "perfect" skills match. Postings with no
+  technical skills now score 0.2 on skills instead of a neutral 0.5. Chat queries also expand a few synonyms
+  (backend → server/api/SDE, …) at half weight.

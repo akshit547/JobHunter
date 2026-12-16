@@ -170,8 +170,12 @@ class SmartRecruiters(_ATS):
         if loc_o.get("country", "").lower() == "in":
             loc = loc.replace(", IN", ", India")
         token = c["token"]
+        # Employers fill experienceLevel inconsistently (e.g. managers tagged entry_level), so only
+        # "internship" and clearly senior levels are trusted; entry-level must come from the title.
+        lvl_id = (it.get("experienceLevel") or {}).get("id", "")
+        hint = {"internship": "intern", "mid_senior_level": "senior", "executive": "senior", "director": "senior"}.get(lvl_id, "")
         return job(source_id=str(it.get("id")), title=it.get("name"), company=c["name"], location=loc,
-                   remote=bool(loc_o.get("remote")), level_hint=(it.get("experienceLevel") or {}).get("label", ""),
+                   remote=bool(loc_o.get("remote")), level_hint=hint,
                    employment_type=(it.get("typeOfEmployment") or {}).get("label", ""),
                    url=f"https://jobs.smartrecruiters.com/{token}/{it.get('id')}",
                    description=" ".join(filter(None, [(it.get("function") or {}).get("label"), (it.get("department") or {}).get("label")])),

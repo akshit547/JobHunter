@@ -5,109 +5,63 @@
 # Add your own: find the board token in the company's careers URL, e.g.
 #   boards.greenhouse.io/<token>, jobs.lever.co/<token>, jobs.ashbyhq.com/<token>, jobs.smartrecruiters.com/<token>
 companies:
-  # --- Greenhouse
-  - {name: Postman, ats: greenhouse, token: postman}
-  - {name: PhonePe, ats: greenhouse, token: phonepe}
-  - {name: BrowserStack, ats: greenhouse, token: browserstack}
-  - {name: Rubrik, ats: greenhouse, token: rubrik}
-  - {name: Databricks, ats: greenhouse, token: databricks}
-  - {name: Stripe, ats: greenhouse, token: stripe}
-  - {name: MongoDB, ats: greenhouse, token: mongodb}
-  - {name: Okta, ats: greenhouse, token: okta}
-  - {name: Samsara, ats: greenhouse, token: samsara}
-  - {name: Coinbase, ats: greenhouse, token: coinbase}
-  - {name: GitLab, ats: greenhouse, token: gitlab}
-  - {name: Elastic, ats: greenhouse, token: elastic}
-  - {name: Twilio, ats: greenhouse, token: twilio}
-  - {name: Druva, ats: greenhouse, token: druva}
-  - {name: Groww, ats: greenhouse, token: groww}
-  - {name: InMobi, ats: greenhouse, token: inmobi}
-  - {name: Cohesity, ats: greenhouse, token: cohesity}
-  - {name: Celonis, ats: greenhouse, token: celonis}
-  - {name: Netskope, ats: greenhouse, token: netskope}
-  - {name: Mindtickle, ats: greenhouse, token: mindtickle}
-  - {name: Innovaccer, ats: greenhouse, token: innovaccer}
-  - {name: HackerRank, ats: greenhouse, token: hackerrank}
-  - {name: Chargebee, ats: greenhouse, token: chargebee}
-  - {name: Glean, ats: greenhouse, token: gleanwork}
-  - {name: Pure Storage, ats: greenhouse, token: purestorage}
-  - {name: Datadog, ats: greenhouse, token: datadog}
-  - {name: Anthropic, ats: greenhouse, token: anthropic}
-  - {name: Thoughtworks, ats: greenhouse, token: thoughtworks}
-  - {name: Fivetran, ats: greenhouse, token: fivetran}
-  - {name: Sumo Logic, ats: greenhouse, token: sumologic}
-  - {name: Razorpay, ats: greenhouse, token: razorpaysoftwareprivatelimited}
-  - {name: Dream Sports, ats: greenhouse, token: dreamsports}
-  - {name: Zscaler, ats: greenhouse, token: zscaler}
-  - {name: Airbnb, ats: greenhouse, token: airbnb}
-  - {name: Cloudflare, ats: greenhouse, token: cloudflare}
-  - {name: Confluent, ats: greenhouse, token: confluent}
-  - {name: Nutanix, ats: greenhouse, token: nutanix}
-  - {name: Toast, ats: greenhouse, token: toast}
-  - {name: Grafana Labs, ats: greenhouse, token: grafanalabs}
-  - {name: CleverTap, ats: greenhouse, token: clevertap}
-  - {name: Sprinklr, ats: greenhouse, token: sprinklr}
-  - {name: Agoda, ats: greenhouse, token: agoda}
-  - {name: Zeta, ats: greenhouse, token: zeta}
-  - {name: Turing, ats: greenhouse, token: turing}
-  - {name: Hasura, ats: greenhouse, token: hasura}
-  - {name: Rippling, ats: greenhouse, token: rippling}
-  - {name: Uber Freight, ats: greenhouse, token: uberfreight}
-  - {name: Lyft, ats: greenhouse, token: lyft}
-  # --- Lever
-  - {name: CRED, ats: lever, token: cred}
-  - {name: Meesho, ats: lever, token: meesho}
-  - {name: Paytm, ats: lever, token: paytm}
-  - {name: CleverTap (Lever), ats: lever, token: clevertap}
-  - {name: Plivo, ats: lever, token: plivo}
-  - {name: Hevo Data, ats: lever, token: hevodata}
-  - {name: Spinny, ats: lever, token: spinny}
-  - {name: Khatabook, ats: lever, token: khatabook}
-  - {name: Unacademy, ats: lever, token: unacademy}
-  - {name: Upstox, ats: lever, token: upstox}
-  - {name: FamPay, ats: lever, token: fampay}
-  - {name: Atlassian, ats: lever, token: atlassian}
-  - {name: Jupiter, ats: lever, token: jupiter}
-  - {name: Zeta (Lever), ats: lever, token: zeta}
-  - {name: Whatfix, ats: lever, token: whatfix}
-  - {name: HighRadius, ats: lever, token: highradius}
-  - {name: Rapido, ats: lever, token: rapido}
-  - {name: Acko, ats: lever, token: acko}
-  - {name: Shiprocket, ats: lever, token: shiprocket}
-  - {name: Dunzo, ats: lever, token: dunzo}
-  - {name: Mindtickle (Lever), ats: lever, token: mindtickle}
-  - {name: Palantir, ats: lever, token: palantir}
-  - {name: Freshworks (Lever), ats: lever, token: freshworks}
-  - {name: Sarvam AI (Lever), ats: lever, token: sarvam}
-  # --- Ashby
-  - {name: Zepto, ats: ashby, token: zepto}
-  - {name: Deel, ats: ashby, token: deel}
-  - {name: Notion, ats: ashby, token: notion}
-  - {name: OpenAI, ats: ashby, token: openai}
-  - {name: Perplexity, ats: ashby, token: perplexity}
-  - {name: Atlan, ats: ashby, token: atlan}
-  - {name: Supabase, ats: ashby, token: supabase}
-  - {name: Replit, ats: ashby, token: replit}
-  - {name: Sarvam AI, ats: ashby, token: sarvam}
-  - {name: Groww (Ashby), ats: ashby, token: groww}
-  - {name: Rippling (Ashby), ats: ashby, token: rippling}
-  - {name: Confluent (Ashby), ats: ashby, token: confluent}
-  - {name: Docker, ats: ashby, token: docker}
-  - {name: Cohere, ats: ashby, token: cohere}
-  - {name: Razorpay (Ashby), ats: ashby, token: razorpay}
-  # --- SmartRecruiters
-  - {name: Visa, ats: smartrecruiters, token: Visa}
-  - {name: Bosch, ats: smartrecruiters, token: BoschGroup}
-  - {name: ServiceNow, ats: smartrecruiters, token: ServiceNow}
-  - {name: Western Digital, ats: smartrecruiters, token: WesternDigital}
-  - {name: NielsenIQ, ats: smartrecruiters, token: NielsenIQ}
-  - {name: Experian, ats: smartrecruiters, token: Experian}
-  - {name: Ubisoft, ats: smartrecruiters, token: Ubisoft2}
-  - {name: Freshworks, ats: smartrecruiters, token: Freshworks}
-  - {name: Sanofi, ats: smartrecruiters, token: Sanofi}
-  - {name: Publicis Sapient, ats: smartrecruiters, token: PublicisSapient}
-  - {name: Delivery Hero, ats: smartrecruiters, token: DeliveryHero}
-  - {name: AVEVA, ats: smartrecruiters, token: AVEVA}
-  - {name: Equinix, ats: smartrecruiters, token: Equinix}
-  - {name: Wipro, ats: smartrecruiters, token: Wipro}
-  - {name: Square Yards, ats: smartrecruiters, token: SquareYards}
+  - {name: Agoda, ats: greenhouse, token: agoda, verified: true, note: '308 jobs, 10 in India', checked: '2026-12-16'}
+  - {name: Airbnb, ats: greenhouse, token: airbnb, verified: true, note: '175 jobs, 8 in India', checked: '2026-12-16'}
+  - {name: Anthropic, ats: greenhouse, token: anthropic, verified: true, note: '719 jobs, 8 in India', checked: '2026-12-16'}
+  - {name: Celonis, ats: greenhouse, token: celonis, verified: true, note: '248 jobs, 24 in India', checked: '2026-12-16'}
+  - {name: Coinbase, ats: greenhouse, token: coinbase, verified: true, note: '223 jobs, 5 in India', checked: '2026-12-16'}
+  - {name: Commvault, ats: greenhouse, token: commvault, verified: true, note: '54 jobs, 10 in India', checked: '2026-12-16'}
+  - {name: Databricks, ats: greenhouse, token: databricks, verified: true, note: '779 jobs, 49 in India', checked: '2026-12-16'}
+  - {name: Datadog, ats: greenhouse, token: datadog, verified: true, note: '404 jobs, 6 in India', checked: '2026-12-16'}
+  - {name: Druva, ats: greenhouse, token: druva, verified: true, note: '16 jobs, 5 in India', checked: '2026-12-16'}
+  - {name: Duolingo, ats: greenhouse, token: duolingo, verified: true, note: '60 jobs, 1 in India', checked: '2026-12-16'}
+  - {name: Elastic, ats: greenhouse, token: elastic, verified: true, note: '311 jobs, 11 in India', checked: '2026-12-16'}
+  - {name: Fivetran, ats: greenhouse, token: fivetran, verified: true, note: '169 jobs, 24 in India', checked: '2026-12-16'}
+  - {name: GitLab, ats: greenhouse, token: gitlab, verified: true, note: '239 jobs, 13 in India', checked: '2026-12-16'}
+  - {name: Glean, ats: greenhouse, token: gleanwork, verified: true, note: '109 jobs, 16 in India', checked: '2026-12-16'}
+  - {name: Groww, ats: greenhouse, token: groww, verified: true, note: '10 jobs, 10 in India', checked: '2026-12-16'}
+  - {name: HackerRank, ats: greenhouse, token: hackerrank, verified: true, note: '28 jobs, 16 in India', checked: '2026-12-16'}
+  - {name: Harness, ats: greenhouse, token: harnessinc, verified: true, note: '58 jobs, 6 in India', checked: '2026-12-16'}
+  - {name: InMobi, ats: greenhouse, token: inmobi, verified: true, note: '65 jobs, 40 in India', checked: '2026-12-16'}
+  - {name: MongoDB, ats: greenhouse, token: mongodb, verified: true, note: '449 jobs, 87 in India', checked: '2026-12-16'}
+  - {name: Netskope, ats: greenhouse, token: netskope, verified: true, note: '135 jobs, 15 in India', checked: '2026-12-16'}
+  - {name: New Relic, ats: greenhouse, token: newrelic, verified: true, note: '41 jobs, 8 in India', checked: '2026-12-16'}
+  - {name: Observe.AI, ats: greenhouse, token: observeai, verified: true, note: '8 jobs, 4 in India', checked: '2026-12-16'}
+  - {name: Okta, ats: greenhouse, token: okta, verified: true, note: '340 jobs, 102 in India', checked: '2026-12-16'}
+  - {name: Pure Storage, ats: greenhouse, token: purestorage, verified: true, note: '457 jobs, 64 in India', checked: '2026-12-16'}
+  - {name: Razorpay, ats: greenhouse, token: razorpaysoftwareprivatelimited, verified: true, note: '22 jobs, 18 in India', checked: '2026-12-16'}
+  - {name: Rubrik, ats: greenhouse, token: rubrik, verified: true, note: '235 jobs, 38 in India', checked: '2026-12-16'}
+  - {name: Samsara, ats: greenhouse, token: samsara, verified: true, note: '303 jobs, 5 in India', checked: '2026-12-16'}
+  - {name: Sigmoid, ats: greenhouse, token: sigmoid, verified: true, note: '46 jobs, 42 in India', checked: '2026-12-16'}
+  - {name: Stripe, ats: greenhouse, token: stripe, verified: true, note: '738 jobs, 48 in India', checked: '2026-12-16'}
+  - {name: Sumo Logic, ats: greenhouse, token: sumologic, verified: true, note: '27 jobs, 10 in India', checked: '2026-12-16'}
+  - {name: Toast, ats: greenhouse, token: toast, verified: true, note: '310 jobs, 15 in India', checked: '2026-12-16'}
+  - {name: Turing, ats: greenhouse, token: turing, verified: true, note: '30 jobs, 4 in India', checked: '2026-12-16'}
+  - {name: Twilio, ats: greenhouse, token: twilio, verified: true, note: '102 jobs, 11 in India', checked: '2026-12-16'}
+  - {name: Yugabyte, ats: greenhouse, token: yugabyte, verified: true, note: '20 jobs, 5 in India', checked: '2026-12-16'}
+  - {name: ZoomInfo, ats: greenhouse, token: zoominfo, verified: true, note: '79 jobs, 10 in India', checked: '2026-12-16'}
+  - {name: Zscaler, ats: greenhouse, token: zscaler, verified: true, note: '347 jobs, 85 in India', checked: '2026-12-16'}
+  - {name: CRED, ats: lever, token: cred, verified: true, note: '9 jobs, 9 in India', checked: '2026-12-16'}
+  - {name: FamPay, ats: lever, token: fampay, verified: true, note: '9 jobs, 9 in India', checked: '2026-12-16'}
+  - {name: Hevo Data, ats: lever, token: hevodata, verified: true, note: '39 jobs, 38 in India', checked: '2026-12-16'}
+  - {name: Meesho, ats: lever, token: meesho, verified: true, note: '64 jobs, 64 in India', checked: '2026-12-16'}
+  - {name: Mindtickle, ats: lever, token: mindtickle, verified: true, note: '18 jobs, 17 in India', checked: '2026-12-16'}
+  - {name: Nium, ats: lever, token: nium, verified: true, note: '39 jobs, 13 in India', checked: '2026-12-16'}
+  - {name: Paytm, ats: lever, token: paytm, verified: true, note: '187 jobs, 178 in India', checked: '2026-12-16'}
+  - {name: Pocket FM, ats: lever, token: pocketfm, verified: true, note: '10 jobs, 2 in India', checked: '2026-12-16'}
+  - {name: Zeta, ats: lever, token: zeta, verified: true, note: '32 jobs, 26 in India', checked: '2026-12-16'}
+  - {name: Atlan, ats: ashby, token: atlan, verified: true, note: '9 jobs, 5 in India', checked: '2026-12-16'}
+  - {name: Atlys, ats: ashby, token: atlys, verified: true, note: '20 jobs, 17 in India', checked: '2026-12-16'}
+  - {name: Composio, ats: ashby, token: composio, verified: true, note: '33 jobs, 5 in India', checked: '2026-12-16'}
+  - {name: Notion, ats: ashby, token: notion, verified: true, note: '169 jobs, 1 in India', checked: '2026-12-16'}
+  - {name: OpenAI, ats: ashby, token: openai, verified: true, note: '905 jobs, 12 in India', checked: '2026-12-16'}
+  - {name: Sarvam AI, ats: ashby, token: sarvam, verified: true, note: '45 jobs, 45 in India', checked: '2026-12-16'}
+  - {name: AbbVie, ats: smartrecruiters, token: AbbVie, verified: true, note: '30 jobs, 30 in India', checked: '2026-12-16'}
+  - {name: Bosch, ats: smartrecruiters, token: BoschGroup, verified: true, note: '100 jobs, 100 in India', checked: '2026-12-16'}
+  - {name: Continental, ats: smartrecruiters, token: Continental, verified: true, note: '14 jobs, 14 in India', checked: '2026-12-16'}
+  - {name: Experian, ats: smartrecruiters, token: Experian, verified: true, note: '41 jobs, 41 in India', checked: '2026-12-16'}
+  - {name: Freshworks, ats: smartrecruiters, token: Freshworks, verified: true, note: '26 jobs, 26 in India', checked: '2026-12-16'}
+  - {name: NielsenIQ, ats: smartrecruiters, token: NielsenIQ, verified: true, note: '79 jobs, 79 in India', checked: '2026-12-16'}
+  - {name: Swiggy, ats: smartrecruiters, token: Swiggy, verified: true, note: '100 jobs, 100 in India', checked: '2026-12-16'}
+  - {name: Ubisoft, ats: smartrecruiters, token: Ubisoft2, verified: true, note: '7 jobs, 7 in India', checked: '2026-12-16'}
+  - {name: Western Digital, ats: smartrecruiters, token: WesternDigital, verified: true, note: '7 jobs, 7 in India', checked: '2026-12-16'}

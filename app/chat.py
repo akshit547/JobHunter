@@ -32,6 +32,12 @@ SOURCES_ATTRIB = {
 }
 
 
+QUERY_SYNONYMS = {"backend": ["back-end", "server", "api", "sde", "software engineer"], "frontend": ["front-end", "ui", "react", "web"],
+                  "fullstack": ["full stack", "full-stack"], "software": ["sde", "developer", "engineer"], "sde": ["software engineer", "developer"],
+                  "data": ["analyst", "analytics", "sql"], "ml": ["machine learning", "ai"], "ai": ["machine learning", "ml", "llm"],
+                  "devops": ["cloud", "sre", "infrastructure"], "web": ["frontend", "full stack"], "developer": ["engineer", "sde"]}
+
+
 def parse(message: str) -> dict[str, Any]:
     m = message.lower().strip()
     f: dict[str, Any] = {"intent": "search", "level": None, "remote": False, "city": None, "company": None,
@@ -63,6 +69,7 @@ def parse(message: str) -> dict[str, Any]:
             best, f["company"] = base, comp
     words = [w for w in re.findall(r"[a-z0-9+#.]+", m) if w not in STOP and len(w) > 1]
     f["keywords"] = words
+    f["expanded"] = sorted({syn for w in words for syn in QUERY_SYNONYMS.get(w, [])} - set(words))
     return f
 
 
@@ -100,6 +107,8 @@ def search(f: dict, limit: int = 8) -> tuple[list[dict], int]:
             hay = f"{j['title']} {j['company']}".lower()
             body = (j.get("description") or "").lower()
             kw = sum(2 if t in hay else (1 if t in body else 0) for t in query_terms) / (2 * len(query_terms))
+            if kw == 0 and f.get("expanded"):  # synonyms count at half weight
+                kw = 0.5 * sum(t in hay or t in body for t in f["expanded"]) / len(f["expanded"])
             js = json.loads(j.get("skills") or "[]")
             sk = sum(s in js for s in f["skills"]) / len(f["skills"]) if f["skills"] else kw
             rel = 0.4 * sem + 0.35 * kw + 0.25 * sk

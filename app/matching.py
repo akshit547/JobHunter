@@ -1,9 +1,13 @@
 """Match score (0-100) between your profile and a job, with human-readable reasons.
 
-score = 45·skills + 30·semantic + 10·level + 10·location + 5·recency
+score = 40·skills + 25·semantic + 10·role + 10·level + 10·location + 5·recency
 
-- skills    : share of the job's detected skills that are on your profile
-              (soft skills like "communication" ignored). The rest = missing skills.
+- skills    : matched / (mentioned + 1.5) over the job's detected skills (soft skills
+              ignored). The +1.5 prior means a posting that names one skill you have
+              doesn't count as a "perfect" match. The rest = missing skills.
+- role      : does the job title share a meaningful word with your target roles
+              (e.g. "software", "backend", "data")? Stops an HR posting ranking high
+              just because it's an internship in your city.
 - semantic  : cosine similarity of profile-text and job-text embeddings, rescaled
               to 0..1 with backend-specific bounds (MiniLM and the lite model have
               different typical ranges).
@@ -22,7 +26,21 @@ import numpy as np
 
 from . import dedupe, embeddings, resume, skills as skillmod
 
-WEIGHTS = {"skills": 45, "semantic": 30, "level": 10, "location": 10, "recency": 5}
+WEIGHTS = {"skills": 40, "semantic": 25, "role": 10, "level": 10, "location": 10, "recency": 5}
+SKILL_PRIOR = 1.5
+ROLE_GENERIC = {"intern", "internship", "interns", "fresher", "freshers", "role", "roles", "junior", "jr", "associate",
+                "trainee", "graduate", "new", "grad", "entry", "level", "i", "1", "and", "or", "the", "of"}
+ROLE_SYNONYMS = {"sde": ["software", "engineer", "developer"], "swe": ["software", "engineer"], "developer": ["engineer", "sde"],
+                 "engineer": ["developer", "sde"], "ml": ["machine", "learning", "ai"], "ai": ["ml", "machine", "learning"],
+                 "backend": ["back", "server", "platform"], "frontend": ["front", "ui", "web"], "fullstack": ["full", "stack"]}
+
+
+def _role_tokens(text: str) -> set[str]:
+    import re
+    toks = {t for t in re.findall(r"[a-z0-9+#]+", text.lower()) if t not in ROLE_GENERIC}
+    for t in list(toks):
+        toks.update(ROLE_SYNONYMS.get(t, []))
+    return toks
 SEM_BOUNDS = {"st": (0.15, 0.60), "lite": (0.02, 0.25)}
 _profile_cache: dict[str, Any] = {}
 
@@ -74,12 +92,13 @@ def score(job: dict[str, Any], vec: np.ndarray | None = None) -> dict[str, Any]:
     matched = [s for s in req if s.lower() in P["skills"]]
     missing = [s for s in req if s.lower() not in P["skills"]]
     if req:
-        s_skill = len(matched) / len(req)
+        # confidence-weighted coverage: 1-of-1 (0.4) should not beat 7-of-8 (0.74)
+        s_skill = len(matched) / (len(req) + SKILL_PRIOR)
         if matched:
             reasons.append(f"You have {len(matched)} of {len(req)} skills it mentions ({', '.join(matched[:5])})")
     else:
-        s_skill = 0.5
-        reasons.append("Posting lists no specific skills")
+        s_skill = 0.2
+        reasons.append("Posting lists no technical skills")
 
     # semantic
     s_sem = 0.5
@@ -94,6 +113,16 @@ def score(job: dict[str, Any], vec: np.ndarray | None = None) -> dict[str, Any]:
             reasons.append("Description closely matches your projects and experience")
         elif s_sem >= 0.3:
             reasons.append("Description partly overlaps with your background")
+
+    # role
+    targets = prefs.get("roles") or []
+    if targets:
+        common = _role_tokens(job.get("title", "")) & _role_tokens(" ".join(targets))
+        s_role = 1.0 if common else 0.0
+        if common:
+            reasons.append("Title fits your target roles")
+    else:
+        s_role = 0.5
 
     # level
     lv = job.get("level") or ""
@@ -136,7 +165,7 @@ def score(job: dict[str, Any], vec: np.ndarray | None = None) -> dict[str, Any]:
     else:
         s_rec = 0.2
 
-    comps = {"skills": s_skill, "semantic": s_sem, "level": s_lvl, "location": s_loc, "recency": s_rec}
+    comps = {"skills": s_skill, "semantic": s_sem, "role": s_role, "level": s_lvl, "location": s_loc, "recency": s_rec}
     total = round(sum(WEIGHTS[k] * v for k, v in comps.items()))
     if not P["has_content"]:
         reasons.insert(0, "Upload your resume or add skills in Profile for a personalised score")

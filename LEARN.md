@@ -198,7 +198,7 @@ score = 40·skills + 25·semantic + 10·role + 10·level + 10·location + 5·rec
   goes network-first for pages with a cache fallback, and never caches `/api/` (data must be fresh).
 - *Q: What makes it installable?* HTTPS (or localhost), a manifest with 192/512 px icons, and a service worker with a fetch handler.
 
-## 17. Tests (`tests/`, 40+ tests, ~2 s)
+## 17. Tests (`tests/`, 55 tests, ~2 s)
 - Offline sample payloads in each API's **real response format**, so the normalisers are tested on realistic data.
 - Coverage: resume parsing on a generated PDF, skill boundaries, India and level filters, dedupe, every source's
   normaliser, HTTP cache behaviour (with a fake `httpx`), the full refresh pipeline, share extraction on three post styles,
@@ -206,6 +206,62 @@ score = 40·skills + 25·semantic + 10·role + 10·level + 10·location + 5·rec
   through FastAPI's `TestClient`.
 - *Q: How do you test code that calls external APIs?* Offline mode plus monkeypatching `httpx.request`. The live check is a
   separate script (`verify_companies.py`), not a unit test, so the tests stay fast and deterministic.
+
+---
+
+# Phase 2 modules
+
+## 18. `app/truthguard.py`: never invent facts
+- `violations(new, source)` finds tokens in the new text that the source doesn't support: numbers (stops "improved
+  speed by 40%"), known skill names (stops "Kubernetes"), and capitalised words that aren't common English (stops new
+  company names). `safe()` returns the new text only if nothing is flagged, otherwise the fallback.
+- *Q: Why not just tell the LLM "don't lie"?* Prompts are hints, not guarantees. A check you can verify in code works with
+  any provider, including mock mode, and it can be unit tested.
+
+## 19. `app/tailor.py`: truthful resume tailoring
+- Steps: get the job's skills → move matching skills to the front → sort projects/experience by overlap with the job →
+  build a summary from profile facts → optional LLM polish passed through truthguard → store a `resume_versions` row.
+- Output: list of changes, missing skills (shown as gaps, never added), rejected rewrites, a `difflib.ndiff` diff and a
+  reportlab PDF.
+- *Q: Why store versions?* So stats can answer "does the tailored resume get more replies than the base one?"
+
+## 20. `app/drafts.py` + `app/gmail.py`: emails
+- Drafts are rows with a status (draft → sent/simulated). They can be edited only before sending.
+  The 10-a-day cap is checked in `send()`, on the server, so the UI can't get around it.
+- Gmail: OAuth 2.0 authorization-code flow, `gmail.send` scope, `state` checked against the stored value, refresh token
+  stored locally. Each send swaps the refresh token for a short-lived access token and POSTs a base64url MIME message
+  to `users/me/messages/send`.
+- With no Gmail connected, the same MIME message goes to `data/outbox/*.eml`, so the feature works and can be tested offline.
+- Sending updates the application: saved → applied, records which resume version was used, and schedules the 7-day
+  follow-up through the tracker rules from phase 1.
+
+## 21. `app/autoapply.py`: "apply to my top 5"
+- `candidates()`: applications still at *saved*, deadline not passed, match score ≥ min, sorted by score.
+- For each one, `run()` tailors the resume and then picks a channel:
+  - **email**: the job or its contact has an address → a draft is created, and it is sent right away only if auto-send
+    is on (respecting the daily cap).
+  - **portal**: an application kit (PDF link, answers such as why-this-company, skills, links, notice period, apply URL)
+    is stored as JSON in `applications.kit`.
+- *Q: Why not submit to Greenhouse/Lever forms automatically?* Their submit APIs need the employer's key, bots break the
+  sites' terms and trip CAPTCHAs, and a wrong auto-filled form hurts the candidate. Being human-in-the-loop is a feature.
+
+## 22. `app/prep.py`: Prep tab
+- Interview topics: a fixed syllabus for each track, with the track found from the role title by keyword.
+- DSA log: (date, problem, topic, difficulty). The streak is the run of consecutive days ending today or yesterday.
+- Campus drives: the eligibility check compares CGPA and branch (with aliases). Reminders cover drives within 3 days.
+
+## 23. `app/stats.py`: what is working
+- Funnel counts. "Sent" = past saved. "Reply" = status OA/interview/offer/rejected, or `replied_at` set.
+- Grouped by source and by resume version, and as weekly counts for 8 weeks. Flags `small_sample` when fewer than 5 sent.
+- *Q: Why is a rejection a "reply"?* The question is whether the application got a human response. Silence is the failure mode.
+
+## 24. Phase 2 HTTP + UI
+- `app/routers/phase2.py`: `/api/resume/*`, `/api/drafts*`, `/api/gmail/*`, `/api/settings`, `/api/autoapply`,
+  `/api/prep*`, `/api/stats`.
+- `static/phase2.js`: tailor modal with diff, kit modal with copy buttons, draft modal, stats panel, auto-apply/Gmail
+  card in Profile, and the Prep panes. It hooks into `app.js` through a few small functions (`appExtraButtons`, `appExtraClick`).
+- Tests: `tests/test_phase2.py` checks truthguard, fabricated rewrites being rejected, simulated send (with a PDF part in the
+  `.eml`), the daily cap, the OAuth scope and state, autoapply channels and no duplicates, prep, stats and DB migration.
 
 ---
 
@@ -217,4 +273,5 @@ score = 40·skills + 25·semantic + 10·role + 10·level + 10·location + 5·rec
 | Biggest challenge? | Precision of the level filter and ranking on *real* data. Fixed with source-specific trust rules, a role-fit signal and a smoothed skill score. |
 | How is it ethical/legal? | Only official public APIs, rate-limited and cached, with attribution. No scraping of LinkedIn/X; those posts come only from the user's own paste or share. |
 | What if an API changes? | That adapter's normaliser fails per item, the source reports `error` in the UI, and the other sources keep working. |
+| Can it auto-apply? | Yes for email applications (opt-in auto-send, 10/day cap). For portals it prepares a kit and you press Submit: no bots on job sites. |
 | How would you scale it? | Postgres + pgvector, a scheduled background worker for refreshes, auth, per-user data. |

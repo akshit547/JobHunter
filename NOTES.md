@@ -111,3 +111,60 @@ Decisions made without asking (per the brief). Newest phase at the bottom.
   - Adzuna and Jooble live calls (no keys) and live LLM calls for every provider (no keys). Mock mode was used.
   - Android share-sheet flow on a real phone (verified: manifest `share_target`, `/share-target` redirect, chat prefill).
 - Remotive returned only ~24 jobs for software-dev+data at fetch time; that is the API's current volume, not a bug.
+
+---
+
+# Phase 2 — tailoring, drafts, Gmail, auto-apply, prep, stats
+
+## Auto-apply ("apply to my top 5 matches")
+- The request was for suitable jobs to be **auto-applied on command**. Portal jobs and email jobs need different handling:
+  - **Portal jobs** (Greenhouse, Lever, Ashby, SmartRecruiters, aggregators) are **not auto-submitted**. Their submit
+    APIs need a key that only the employer has. Filling the forms with a bot breaks the sites' terms, gets stopped by
+    CAPTCHAs and risks getting the candidate blacklisted. For each one the agent prepares an **application kit**
+    (tailored resume PDF, copy-paste answers, apply link). The user presses Submit and then taps *Mark applied*.
+  - **Email jobs** (a shared post with a recruiter email, or a contact with an email) can be **fully automatic** once the
+    user turns on **Auto-send** in Profile. It is off by default, so the spec's "one click per email after review" stays
+    the default. Turning it on shows a confirm dialog that spells out the trade-off.
+- Safety rails:
+  - Max 10 emails a day (a hard cap shared with manual sends).
+  - Max 10 applications per command.
+  - Only jobs whose status is still *saved* and whose deadline hasn't passed.
+  - Minimum match score: 55 by default, set by a slider or by "above 60" in chat.
+  - Recipients come only from shared posts or contacts the user added. The agent never guesses addresses.
+- Chat parsing: N comes only from "top N" or "N jobs/matches", so "apply above 60" doesn't mean 60 jobs.
+  "all" means 10, and the default is 5.
+
+## Truthful tailoring
+- `truthguard.py` rejects any rewrite that adds a number, a known skill, or a capitalised name/word that isn't
+  in the source text (the profile and resume). If an LLM rewrite fails the check, it is dropped and the deterministic
+  version is used. Rejected rewrites are shown in the response, so the user can see the guard working.
+- The deterministic tailoring step only **reorders** (job skills first, most relevant project first) and writes a summary
+  from profile facts. Missing skills are listed as gaps and never added to the resume.
+- Each tailored resume is stored as a `resume_versions` row, so stats can compare versions. The diff is `difflib`
+  line ops shown as red/green. The PDF is made with reportlab (pure Python, no system dependencies).
+
+## Drafts and Gmail
+- Application and referral emails are drafts first. They can be edited until sent; after that, `PATCH` returns 409.
+- Gmail uses OAuth with **only the `gmail.send` scope**: JobPilot can't read your inbox. The refresh token is stored in the
+  local SQLite `settings` table, which lives in gitignored `data/`. A `state` parameter protects the callback from CSRF.
+- With no Google keys or no connected account, sends are **simulated**. A real MIME `.eml` with the PDF attached is
+  written to `data/outbox/`, and the UI says "simulated", so the whole flow can be tried offline.
+- Replies: with send-only access the app can't see replies, so the user taps **Got a reply** (or moves the status to
+  OA/interview/offer/rejected, which also counts as a reply).
+
+## Prep and stats
+- Interview topics come from a fixed syllabus per track (SDE, frontend, data, ML, DevOps, QA). The track is picked from the
+  role title. Applications at *online test* or *interview* get their own checklist.
+- The DSA log keeps a streak and counts per topic. Campus drives check eligibility against CGPA and branch (IT/CSE/ECE
+  aliases), and drives that close within 3 days appear in the Home reminders.
+- Stats: "sent" = applications past *saved*. Replies are grouped by source and by resume version (tailored vs base), with
+  an 8-week chart. Below 5 applications the screen warns that the sample is too small.
+
+## Other
+- New DB columns are added through the existing migrations list (`ALTER TABLE … ADD COLUMN`, skipped if present), so
+  phase 1 databases upgrade in place.
+- Bug found while testing: the resume URL regex picked up `arjun.me` from the email `arjun.mehta@…`. Fixed with
+  lookarounds, and a regression test was added.
+- Checks: 55 pytest tests pass offline. A Playwright run at 390×844 covered tailoring, auto-apply, the kit, the draft, a
+  simulated send, stats, prep, the DSA log and drives, with no console errors.
+- Not verified: a real Gmail send (no Google OAuth client here). That path is covered by a mocked test.

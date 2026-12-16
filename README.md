@@ -12,6 +12,13 @@ It's a chat-first, dark, installable PWA backed by FastAPI and SQLite, and it ru
   reasons** and a list of **missing skills**.
 - **Tracker**: saved → applied → online test → interview → offer/rejected, with deadline alerts and **7-day follow-ups**.
   A Referrals tab holds contacts.
+- **Auto-apply on command**: say *"apply to my top 5 matches"* (or *"auto apply above 60"*). JobPilot tailors a resume
+  for each job. Email jobs get a ready draft, or are sent automatically if you turn on Auto-send. Portal jobs get a
+  copy-paste kit, and you press Submit.
+- **Truthful resume tailoring** with a before/after diff and PDF. A guard rejects any invented number, skill or name.
+- **Application and referral emails** with Gmail send-only, max 10 a day. Without Gmail, emails go to a local outbox.
+- **Prep tab**: interview topics by track, DSA log with streak, campus drives with eligibility and reminders.
+- **Stats**: reply rate by source and by resume version.
 
 Works fully offline in **mock mode**. API keys only unlock extra sources and LLM polish.
 
@@ -55,6 +62,27 @@ Options (environment variables for `run.sh`):
 3. Ask: *"matches for me"*, *"data analyst internships in Hyderabad"*, *"jobs at Stripe"*.
 4. Tap **Save to tracker** on a card, or paste a hiring post into the chat box.
 5. **Applications** tab → change the status to *Applied* and JobPilot schedules a follow-up 7 days later.
+
+### Auto-apply
+1. Save the jobs you like to the tracker, or paste hiring posts. Posts with a recruiter email become email applications.
+2. In chat: **"apply to my top 5 matches"**, "apply to top 3 above 70", or tap **🚀 Apply to top 5**.
+3. **Applications → 🚀 Ready**:
+   - Portal jobs: open the **Application kit**, copy the answers, download the tailored PDF, submit on the
+     company site, then tap **Mark applied**.
+   - Email jobs: open the **Email draft**, review it, then tap **Send**.
+4. Optional: **Profile → Auto-apply → Auto-send emails** sends email applications without the review step (max 10/day,
+   only to addresses from your shared posts or contacts). Portal forms are never auto-submitted, because that would break the
+   sites' terms and they are protected by CAPTCHAs. See NOTES.md.
+
+### Connect Gmail (optional, send-only)
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project and enable the **Gmail API**.
+2. Set up the OAuth consent screen (External, Testing) and add your own Gmail as a test user.
+3. Credentials → **Create OAuth client ID → Web application**. Add the redirect URI `http://localhost:8000/api/gmail/callback`.
+4. Put `GOOGLE_CLIENT_ID=...` and `GOOGLE_CLIENT_SECRET=...` in `.env`, then restart.
+5. Go to **Profile → Connect Gmail**. JobPilot asks only for `gmail.send` and can't read your mail.
+   Mark replies yourself with **Got a reply**.
+
+Until you connect Gmail, "sent" emails are saved as `.eml` files in `data/outbox/` and marked *simulated*.
 
 ### Install as an app (PWA)
 - **Desktop Chrome/Edge**: click **Install** in the top bar (or the install icon in the address bar).
@@ -152,13 +180,19 @@ data/           your database and uploaded resume (gitignored)
 | `POST /api/chat` · `GET/DELETE /api/chat/history` | chat |
 | `GET/POST /api/applications` · `PATCH/DELETE /api/applications/{id}` · `POST /api/applications/{id}/followed-up` · `GET /api/applications/reminders` | tracker |
 | `GET/POST /api/contacts` · `PATCH/DELETE /api/contacts/{id}` | referrals |
+| `POST /api/resume/tailor` · `GET /api/resume/versions[/{id}[/pdf]]` · `GET /api/resume/base/pdf` | tailoring |
+| `GET/POST /api/drafts` · `PATCH/DELETE /api/drafts/{id}` · `POST /api/drafts/{id}/send` | email drafts |
+| `GET /api/gmail/status` · `GET /api/gmail/connect` · `GET /api/gmail/callback` · `POST /api/gmail/disconnect` | Gmail |
+| `GET/PUT /api/settings` · `POST /api/autoapply` · `POST /api/applications/{id}/replied` | auto-apply |
+| `GET /api/prep` · `GET /api/prep/topics` · `GET/POST /api/prep/dsa` · `DELETE /api/prep/dsa/{id}` · `POST /api/prep/drives` · `PATCH/DELETE /api/prep/drives/{id}` | prep |
+| `GET /api/stats` | stats |
 
 ---
 
 ## Privacy
 Everything is stored locally in `data/`. Nothing about you is sent anywhere unless you set an LLM provider: then the resume
 text (once, at upload) and pasted posts go to that provider. Use `ollama` to keep even that local. Job APIs only receive
-search terms, never your profile.
+search terms, never your profile. Emails go out only through your own Gmail (send-only) once you connect it.
 
 ## Troubleshooting
 - **"0 jobs" after refresh**: open Profile → Job sources to see each source's status. Corporate or college Wi-Fi sometimes blocks APIs.
@@ -171,6 +205,7 @@ search terms, never your profile.
 
 - **Reset everything**: stop the server and delete `data/`.
 
-## Roadmap (phase 2, not built yet)
-Truthful resume tailoring with a before/after diff · application and referral drafts with Gmail send-only (one click per email
-after review, max 10/day) · Prep tab: interview topics, DSA log, campus drives · stats: replies by source and resume version.
+## Limits (honest)
+- Portal applications need your click on Submit. JobPilot prepares everything up to that point.
+- Reply tracking is manual, because Gmail access is send-only by design.
+- Real Gmail sending needs your own Google OAuth client (free, about 10 minutes, steps above).

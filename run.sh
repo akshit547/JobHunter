@@ -18,7 +18,7 @@ if [ ! -f .venv/.deps-ok ] || [ requirements.txt -nt .venv/.deps-ok ]; then
   touch .venv/.deps-ok
 fi
 [ -f .env ] || { cp .env.example .env; echo "Created .env (mock mode). Add API keys there when you have them."; }
-PORT=${PORT:-$(grep -E "^PORT=" .env | cut -d= -f2 || true)}
+PORT=${PORT:-$(grep -E "^PORT=" .env | cut -d= -f2 || true)}; PORT=${PORT:-8000}
 if [ "${1:-}" = "test" ]; then exec .venv/bin/pytest -q; fi
 echo "JobPilot running at http://localhost:${PORT}  (Ctrl+C to stop)"
 exec .venv/bin/uvicorn app.main:app --host "${HOST:-127.0.0.1}" --port "$PORT"

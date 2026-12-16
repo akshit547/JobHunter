@@ -39,3 +39,17 @@ Decisions made without asking (per the brief). Newest phase at the bottom.
 - Jobs not seen for 30 days are marked inactive.
 - **companies.yaml**: 100+ candidate boards. Verification (`scripts/verify_companies.py`) needs network access to the ATS
   APIs; entries are marked `verified`/`disabled` by that script, never by hand. Unverified boards are still tried; a 404 is logged, not fatal.
+
+## Phase 3 — Share to JobPilot
+- **Input = text only.** Paste in the chat (long posts are auto-detected), the ＋ button, or Android share sheet
+  (PWA `share_target` → `/share-target` → Home chat). No LinkedIn/X fetching or scraping anywhere in the code.
+- **Rule-based extractor first** (`app/share.py`): emails, Indian phone numbers, URLs (LinkedIn/X profile vs apply link),
+  role/company/contact-name patterns, stipend/CTC, Indian cities, and deadline after a cue word ("last date", "apply by",
+  "closes", "before", "till"…). Dates: `20th Dec 2026`, `Dec 20`, `20/12/2026` (**d/m/y**, Indian convention), ISO.
+  A date without a year that is already >7 days past rolls to next year.
+- **LLM is optional and checked**: an LLM value is accepted only if ≥70% of its words appear in the post; LLM deadlines
+  only if the post contains a date-like token. So an LLM cannot invent a recruiter name or role.
+- The user always reviews/edits the extracted fields before saving. Save = job row (source `share`, deduped against API
+  jobs) + tracker entry (status *saved*, deadline) + referral contact if one was found (deduped by email/profile URL).
+- Tracker and contacts modules were written in this phase because saving a shared post needs them; their API/UI
+  completion is Phase 5.

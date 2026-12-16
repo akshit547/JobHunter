@@ -4,7 +4,7 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
 
-from .. import config, db, ingest, jobs
+from .. import config, db, ingest, jobs, matching
 from ..sources import all_sources
 
 router = APIRouter(prefix="/api/jobs", tags=["jobs"])
@@ -32,9 +32,17 @@ def source_status() -> dict[str, Any]:
 
 
 @router.get("")
-def list_jobs(limit: int = 50) -> dict[str, Any]:
-    rows = sorted(jobs.all_active(), key=lambda r: r.get("posted_at") or "", reverse=True)[:limit]
-    return {"jobs": [jobs.to_api(r) for r in rows]}
+def list_jobs(limit: int = 50, sort: str = "match") -> dict[str, Any]:
+    rows = jobs.all_active()
+    items = [{"job": jobs.to_api(r), "match": matching.score(r)} for r in rows]
+    key = (lambda x: x["match"]["score"]) if sort == "match" else (lambda x: x["job"].get("posted_at") or "")
+    items.sort(key=key, reverse=True)
+    return {"jobs": items[:limit], "total": len(items)}
+
+
+@router.get("/skill-gaps")
+def skill_gaps() -> dict[str, Any]:
+    return {"gaps": matching.skill_gaps(jobs.all_active())}
 
 
 @router.get("/{job_id}")
@@ -44,4 +52,4 @@ def get_job(job_id: int) -> dict[str, Any]:
         raise HTTPException(404, "job not found")
     out = jobs.to_api(r)
     out["description"] = r["description"]
-    return out
+    return {"job": out, "match": matching.score(r)}

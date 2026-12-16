@@ -20,6 +20,8 @@ def isolated_env(tmp_path, monkeypatch):
     from app import config, db
     config.reload()
     db.init()
+    from app import matching
+    matching.invalidate_profile_cache()
     yield
 
 

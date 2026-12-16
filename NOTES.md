@@ -53,3 +53,20 @@ Decisions made without asking (per the brief). Newest phase at the bottom.
   jobs) + tracker entry (status *saved*, deadline) + referral contact if one was found (deduped by email/profile URL).
 - Tracker and contacts modules were written in this phase because saving a shared post needs them; their API/UI
   completion is Phase 5.
+
+## Phase 4 — chat search, match score, missing skills
+- **Match score** = 45 skills + 30 semantic + 10 level + 10 location + 5 recency (weights in `matching.WEIGHTS`).
+  Each component adds a reason line; missing skills = skills the posting mentions that aren't on your profile
+  (soft skills like "communication" are never reported missing).
+- **Embeddings**: sentence-transformers `all-MiniLM-L6-v2` locally when installed (`requirements-ml.txt`), otherwise a
+  built-in hashed bag-of-words model (no download). Semantic similarity is rescaled with backend-specific bounds because
+  the two produce very different cosine ranges. Vectors are stored per job with the backend name and recomputed on
+  startup if the backend changes.
+- Why not pure embeddings? Scores must be *explainable* in an interview and to the user; the skill dictionary gives
+  exact "you have 3 of 5" statements, embeddings catch the fuzzy overlap.
+- **Chat parsing is rule-based** (intent + filters: level, remote, city, company, skills, recency) so the core works with
+  no LLM. Ranking = 0.55·match + 0.45·query relevance; "matches for me" style queries rank by match only. An LLM, if
+  configured, only adds a ≤2-sentence summary built from the returned list.
+- Hard filters (city/remote/level/company) are applied before ranking — a "Pune" query never returns Delhi jobs.
+- Attribution for aggregator results is returned with every chat answer and shown under the cards.
+- Chat history keeps the last 100 messages.

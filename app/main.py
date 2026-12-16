@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import config, db
+from .routers import chat as chat_router
 from .routers import jobs as jobs_router
 from .routers import profile as profile_router
 from .routers import share as share_router
@@ -20,6 +21,8 @@ STATIC = config.ROOT / "static"
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.init()
+    from . import ingest
+    ingest.reembed_if_needed()  # embedding backend may have changed since last run
     yield
 
 
@@ -27,6 +30,7 @@ app = FastAPI(title="JobPilot", version="1.0", lifespan=lifespan)
 app.include_router(profile_router.router)
 app.include_router(jobs_router.router)
 app.include_router(share_router.router)
+app.include_router(chat_router.router)
 
 
 @app.get("/api/health")

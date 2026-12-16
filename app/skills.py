@@ -17,7 +17,7 @@ SKILLS: dict[str, list[str]] = {
     "C": ["c programming", "c language", "\\bc\\b(?=\\s*[,/]|\\s+and\\s)"],
     "JavaScript": ["javascript", "js", "es6"],
     "TypeScript": ["typescript", "ts"],
-    "Go": ["golang", "go lang", "go\\b(?=\\s*(?:,|/|developer|engineer))"],
+    "Go": ["golang", "go lang", "(?<![\\w-])go(?=\\s*(?:[,/)]|$|\\s+(?:and|or)\\s|\\s+developer|\\s+engineer|\\s+microservices))"],
     "Kotlin": ["kotlin"],
     "Swift": ["swift"],
     "Rust": ["rust"],

@@ -42,6 +42,17 @@ def parse(message: str) -> dict[str, Any]:
     m = message.lower().strip()
     f: dict[str, Any] = {"intent": "search", "level": None, "remote": False, "city": None, "company": None,
                          "skills": [], "days": None, "generic": bool(GENERIC.search(m)), "text": message}
+    am = re.search(r"\b(auto[- ]?apply|apply (?:to|for)\b|apply$|apply (?:me|on my behalf))", m)
+    if am and not re.search(r"\b(how|should|can i|tips?)\b", m):
+        f["intent"] = "autoapply"
+        nm = re.search(r"\b(?:top|best|first)\s*(\d{1,2})\b|\b(\d{1,2})\s*(?:jobs?|matches|roles|applications|internships|openings)\b", m)
+        f["n"] = min(int(nm.group(1) or nm.group(2)), 10) if nm else (10 if re.search(r"\ball\b", m) else 5)
+        sm = re.search(r"(?:above|over|score|>=?)\s*(\d{2})", m)
+        f["min_score"] = int(sm.group(1)) if sm else None
+        return f
+    if re.search(r"\b(stats|statistics|reply rate|how am i doing|analytics)\b", m):
+        f["intent"] = "stats"
+        return f
     if re.search(r"\b(refresh|update|fetch|reload|sync)\b.*\b(jobs?|listings?|sources?)\b|^refresh\b", m):
         f["intent"] = "refresh"
     elif re.search(r"\b(my applications?|tracker|deadlines?|follow[- ]?ups?|what('s| is) due|status of my)\b", m):
@@ -140,9 +151,36 @@ def _describe(f: dict) -> str:
 def respond(message: str) -> dict[str, Any]:
     f = parse(message)
     if f["intent"] == "help":
-        return {"reply": "Try: “backend internships in Pune”, “remote React fresher roles”, “jobs at Postman”, "
-                         "“matches for me this week”, “my deadlines”, or paste any hiring post. "
+        return {"reply": "Try: “backend internships in Pune”, “remote React fresher roles”, “jobs at Stripe”, "
+                         "“matches for me this week”, “apply to my top 5 matches”, “my stats”, “my deadlines”, or paste any hiring post. "
                          "Use 🔄 Refresh jobs to pull the latest listings.", "jobs": []}
+    if f["intent"] == "autoapply":
+        from . import autoapply
+        ms = f["min_score"] if f["min_score"] is not None else int(db.setting("min_score", str(autoapply.DEFAULT_MIN_SCORE)))
+        if jobsmod.count() == 0:
+            return {"reply": "No jobs stored yet — refresh jobs first, then ask me to apply.", "jobs": []}
+        r = autoapply.run(f["n"], ms)
+        if not r["count"]:
+            return {"reply": f"No new jobs scored {ms}+ for you. Try “apply to top 5 above 45”, refresh jobs, or improve your profile.", "jobs": []}
+        lines = [f"Done — prepared {r['count']} application(s) scoring {ms}+, each with a tailored resume:"]
+        for it in r["results"]:
+            icon = "📧" if it["channel"] == "email" else "🧾"
+            lines.append(f"{icon} {it['title']} @ {it['company']} ({it['score']}) — {it['result']}")
+        if not r["auto_send"] and any(it["channel"] == "email" for it in r["results"]):
+            lines.append("Emails wait for your tap in Applications → Ready. Turn on auto-send in Profile to skip that.")
+        lines.append(f"Emails sent today: {r['sent_today']}/{r['daily_cap']}. Portal jobs: open Applications → Ready, use the kit, submit, tap Mark applied.")
+        return {"reply": "\n".join(lines), "jobs": [], "autoapply": r}
+    if f["intent"] == "stats":
+        from . import stats
+        st = stats.compute()
+        if not st["sent"]:
+            return {"reply": "No applications sent yet, so no stats. Apply to a few and mark replies with “Got a reply”.", "jobs": []}
+        lines = [f"{st['sent']} sent, {st['replies']} replies ({st['reply_rate']}% reply rate)."]
+        for g in st["by_source"][:4]:
+            lines.append(f"• {g['name']}: {g['replies']}/{g['sent']} replied ({g['reply_rate']}%){' — small sample' if g['small_sample'] else ''}")
+        for g in st["by_resume"]:
+            lines.append(f"• {g['name']}: {g['reply_rate']}% reply rate over {g['sent']}")
+        return {"reply": "\n".join(lines), "jobs": []}
     if f["intent"] == "refresh":
         from . import ingest
         r = ingest.refresh()

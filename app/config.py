@@ -37,6 +37,9 @@ class Settings:
     embeddings: str = field(default_factory=lambda: _get("EMBEDDINGS", "auto").lower())
     st_model: str = field(default_factory=lambda: _get("ST_MODEL", "all-MiniLM-L6-v2"))
     http_contact: str = field(default_factory=lambda: _get("HTTP_CONTACT"))
+    google_client_id: str = field(default_factory=lambda: _get("GOOGLE_CLIENT_ID"))
+    google_client_secret: str = field(default_factory=lambda: _get("GOOGLE_CLIENT_SECRET"))
+    port: int = field(default_factory=lambda: int(_get("PORT", "8000") or 8000))
 
     @property
     def db_path(self) -> Path:

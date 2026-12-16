@@ -9,6 +9,12 @@ Tables
 - events         status-change history for an application
 - contacts       referral contacts (from shared posts or added by hand)
 - chat           chat history
+Phase 2:
+- resume_versions  tailored resumes (JSON content + plain text), one per job; id 0 = "base resume"
+- drafts           application / referral emails (draft -> sent | simulated | failed)
+- dsa_log          practice problems
+- drives           campus placement drives
+- settings         key/value app settings (auto-send switch, Gmail token)
 """
 from __future__ import annotations
 
@@ -100,6 +106,56 @@ CREATE TABLE IF NOT EXISTS contacts (
     source_text TEXT DEFAULT '',
     created_at TEXT DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS resume_versions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    job_id INTEGER,
+    label TEXT NOT NULL,
+    content TEXT NOT NULL,
+    text TEXT NOT NULL,
+    changes TEXT DEFAULT '[]',
+    created_at TEXT DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS drafts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL,
+    application_id INTEGER,
+    contact_id INTEGER,
+    to_email TEXT DEFAULT '',
+    subject TEXT NOT NULL,
+    body TEXT NOT NULL,
+    resume_version_id INTEGER,
+    status TEXT DEFAULT 'draft',
+    error TEXT DEFAULT '',
+    sent_at TEXT DEFAULT '',
+    message_id TEXT DEFAULT '',
+    created_at TEXT DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS dsa_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    url TEXT DEFAULT '',
+    topic TEXT DEFAULT '',
+    difficulty TEXT DEFAULT 'medium',
+    status TEXT DEFAULT 'solved',
+    notes TEXT DEFAULT '',
+    solved_on TEXT DEFAULT (date('now'))
+);
+CREATE TABLE IF NOT EXISTS drives (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    company TEXT NOT NULL,
+    role TEXT DEFAULT '',
+    drive_date TEXT DEFAULT '',
+    register_by TEXT DEFAULT '',
+    ctc TEXT DEFAULT '',
+    min_cgpa REAL,
+    branches TEXT DEFAULT '',
+    status TEXT DEFAULT 'upcoming',
+    notes TEXT DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS chat (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     role TEXT NOT NULL,
@@ -130,9 +186,33 @@ def get() -> Iterator[sqlite3.Connection]:
         conn.close()
 
 
+# Columns added after the first release: (table, column, type). init() adds any that are missing,
+# so an existing data/jobpilot.db upgrades in place without losing anything.
+MIGRATIONS = [
+    ("applications", "resume_version_id", "INTEGER"),
+    ("applications", "replied_at", "TEXT DEFAULT ''"),
+    ("applications", "kit", "TEXT DEFAULT ''"),
+]
+
+
 def init() -> None:
     with get() as c:
         c.executescript(SCHEMA)
+        for table, col, typ in MIGRATIONS:
+            cols = {r["name"] for r in c.execute(f"PRAGMA table_info({table})")}
+            if col not in cols:
+                c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
+
+
+def setting(key: str, default: str = "") -> str:
+    with get() as c:
+        r = c.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+    return r["value"] if r else default
+
+
+def set_setting(key: str, value: str) -> None:
+    with get() as c:
+        c.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)", (key, value))
 
 
 def row(r: sqlite3.Row | None) -> dict[str, Any] | None:

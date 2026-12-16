@@ -46,7 +46,8 @@ def list_apps() -> dict[str, Any]:
 
 @router.get("/applications/reminders")
 def reminders() -> dict[str, Any]:
-    return tracker.reminders()
+    from .. import prep
+    return {**tracker.reminders(), "drives": prep.drive_reminders()}
 
 
 @router.post("/applications")
@@ -82,6 +83,16 @@ def update_app(app_id: int, body: AppIn) -> dict[str, Any]:
 def followed_up(app_id: int) -> dict[str, Any]:
     try:
         return tracker.followed_up(app_id)
+    except KeyError:
+        raise HTTPException(404, "not found")
+
+
+@router.post("/applications/{app_id}/replied")
+def replied(app_id: int) -> dict[str, Any]:
+    """'Got a reply' — feeds the reply-rate stats (Gmail is send-only, so replies are marked by you)."""
+    import datetime as dt
+    try:
+        return tracker.update(app_id, replied_at=dt.date.today().isoformat())
     except KeyError:
         raise HTTPException(404, "not found")
 

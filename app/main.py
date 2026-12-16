@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from . import config, db
 from .routers import chat as chat_router
 from .routers import jobs as jobs_router
+from .routers import phase2 as phase2_router
 from .routers import profile as profile_router
 from .routers import share as share_router
 from .routers import tracker as tracker_router
@@ -34,6 +35,7 @@ app.include_router(jobs_router.router)
 app.include_router(share_router.router)
 app.include_router(chat_router.router)
 app.include_router(tracker_router.router)
+app.include_router(phase2_router.router)
 
 
 @app.get("/api/health")

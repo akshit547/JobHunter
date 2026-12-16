@@ -21,7 +21,8 @@ STATUSES = ["saved", "applied", "oa", "interview", "offer", "rejected"]
 ACTIVE = {"applied", "oa", "interview"}
 FOLLOW_UP_DAYS = 7
 DEADLINE_WINDOW = 3
-EDITABLE = {"title", "company", "url", "status", "deadline", "applied_at", "follow_up_at", "notes", "source", "contact_id"}
+EDITABLE = {"title", "company", "url", "status", "deadline", "applied_at", "follow_up_at", "notes", "source", "contact_id",
+            "resume_version_id", "replied_at", "kit"}
 
 
 def today() -> dt.date:

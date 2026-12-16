@@ -51,3 +51,9 @@ def test_profile_api_roundtrip(client, sample_pdf):
 def test_rejects_non_pdf(client):
     r = client.post("/api/profile/resume", files={"file": ("x.pdf", b"hello", "application/pdf")})
     assert r.status_code == 400
+
+
+def test_links_not_taken_from_email_addresses():
+    from app.resume import URL_RE
+    t = "arjun.mehta@example.com | github.com/arjun-demo | https://www.linkedin.com/in/arjun-demo | site: arjun.dev"
+    assert sorted(m.group(1) for m in URL_RE.finditer(t)) == ["arjun.dev", "github.com/arjun-demo", "linkedin.com/in/arjun-demo"]

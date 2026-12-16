@@ -27,7 +27,7 @@ SECTION_ALIASES = {
 
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE_RE = re.compile(r"(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b")
-URL_RE = re.compile(r"(?:https?://)?(?:www\.)?(linkedin\.com/in/[\w-]+|github\.com/[\w-]+|leetcode\.com/(?:u/)?[\w-]+|[\w-]+\.(?:dev|me|io|vercel\.app|netlify\.app)(?:/[\w-]*)?)", re.I)
+URL_RE = re.compile(r"(?<![\w.@/-])(?:https?://)?(?:www\.)?(linkedin\.com/in/[\w-]+|github\.com/[\w-]+|leetcode\.com/(?:u/)?[\w-]+|[\w-]+\.(?:dev|me|io|vercel\.app|netlify\.app)(?:/[\w-]*)?)(?![\w@])", re.I)
 CGPA_RE = re.compile(r"(?:cgpa|gpa|cpi|sgpa)\s*[:\-]?\s*(\d{1,2}(?:\.\d{1,2})?)\s*(?:/\s*10)?", re.I)
 YEAR_RANGE_RE = re.compile(r"(20\d{2})\s*[-–—to]+\s*(20\d{2}|present|current|now)", re.I)
 DEGREE_RE = re.compile(r"\b(B\.?\s?Tech|B\.?E\.?|B\.?Sc|BCA|M\.?Tech|MCA|M\.?Sc|Bachelor of [A-Za-z ]+|Master of [A-Za-z ]+)\b", re.I)

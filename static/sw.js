@@ -1,7 +1,7 @@
 // Service worker: cache the app shell so JobPilot opens offline.
 // API calls always go to the network (data must be fresh), falling back to an error JSON.
-const CACHE = "jobpilot-v1";
-const SHELL = ["/", "/static/app.css", "/static/app.js", "/manifest.webmanifest",
+const CACHE = "jobpilot-v2";
+const SHELL = ["/", "/static/app.css", "/static/app.js", "/static/phase2.js", "/manifest.webmanifest",
                "/static/icons/icon-192.png", "/static/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

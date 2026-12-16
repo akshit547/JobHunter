@@ -74,6 +74,7 @@ function jobCard(item) {
     ${m && m.missing_skills.length ? `<div class="attrib">Missing skills shown in red — learn or highlight related work.</div>` : ""}
     <div class="row">
       <button class="primary small" data-save="${j.id}">Save to tracker</button>
+      <button class="ghost small" data-tailor="${j.id}">✨ Tailor resume</button>
       ${j.url ? `<a class="ghost small btn-link" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Open posting ↗</a>` : ""}
     </div>
     <div class="attrib">${esc(j.attribution || j.source)}${also}${j.posted_at ? " · posted " + fmtDate(j.posted_at) : ""}</div>
@@ -86,6 +87,8 @@ chatEl.addEventListener("click", async (e) => {
     try { await api("/api/applications", { method: "POST", body: { job_id: Number(id) } }); toast("Saved to Applications"); e.target.textContent = "Saved ✓"; e.target.disabled = true; }
     catch (err) { toast(err.message); }
   }
+  if (e.target.dataset.tailor) return openTailor({ job_id: Number(e.target.dataset.tailor) });
+  if (e.target.dataset.goto === "apps-ready") { appFilter = "ready"; return show("apps"); }
   const sv = e.target.dataset.sharesave;
   if (sv) saveShared(e.target);
 });
@@ -110,6 +113,7 @@ async function send(text) {
 function renderBotReply(r) {
   let html = `<div>${esc(r.reply)}</div>`;
   if (r.jobs && r.jobs.length) html += r.jobs.map(jobCard).join("");
+  if (r.autoapply && r.autoapply.count) html += `<div class="row"><button class="primary small" data-goto="apps-ready">Review in Applications →</button></div>`;
   if (r.attribution && r.attribution.length) html += `<div class="attrib">${r.attribution.map((a) => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.text)}</a>`).join(" · ")}</div>`;
   addMsg("bot", html, !!(r.jobs && r.jobs.length));
 }
@@ -226,15 +230,16 @@ function modal(html, onClose) {
 let appFilter = "all";
 function renderStatusFilter(counts) {
   const all = Object.values(counts).reduce((a, b) => a + b, 0);
-  $("#status-filter").innerHTML = [["all", `All ${all}`], ...STATUSES.map((s) => [s, `${STATUS_LABEL[s]} ${counts[s] || 0}`])]
+  $("#status-filter").innerHTML = [["all", `All ${all}`], ["ready", `🚀 Ready ${counts.ready || 0}`], ...STATUSES.map((s) => [s, `${STATUS_LABEL[s]} ${counts[s] || 0}`])]
     .map(([k, l]) => `<button data-f="${k}" class="${appFilter === k ? "on" : ""}">${l}</button>`).join("");
 }
 $("#status-filter").addEventListener("click", (e) => { const f = e.target.dataset.f; if (f) { appFilter = f; loadApps(); } });
 
 async function loadApps() {
   const r = await api("/api/applications");
+  r.counts.ready = r.applications.filter(isReady).length;
   renderStatusFilter(r.counts);
-  const list = r.applications.filter((a) => appFilter === "all" || a.status === appFilter);
+  const list = r.applications.filter((a) => appFilter === "all" || (appFilter === "ready" ? isReady(a) : a.status === appFilter));
   $("#apps-list").innerHTML = list.length ? list.map(appCard).join("") : `<p class="muted">Nothing here yet. Save jobs from the Home chat or paste a hiring post.</p>`;
 }
 
@@ -252,6 +257,7 @@ function appCard(a) {
       <select data-status="${a.id}" aria-label="Status">${STATUSES.map((s) => `<option value="${s}" ${s === a.status ? "selected" : ""}>${STATUS_LABEL[s]}</option>`).join("")}</select>
       <button class="ghost small" data-edit="${a.id}">Edit</button>
       ${a.status === "applied" && fu !== null && fu <= 0 ? `<button class="ghost small" data-followed="${a.id}">Followed up ✓</button>` : ""}
+      ${appExtraButtons(a)}
       ${a.url ? `<a class="ghost small btn-link" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Open ↗</a>` : ""}
     </div></div>`;
 }
@@ -261,6 +267,7 @@ $("#apps-list").addEventListener("change", async (e) => {
   if (id) { await api(`/api/applications/${id}`, { method: "PATCH", body: { status: e.target.value } }); toast("Status updated"); loadApps(); }
 });
 $("#apps-list").addEventListener("click", async (e) => {
+  if (appExtraClick(e)) return;
   if (e.target.dataset.edit) editApp(Number(e.target.dataset.edit));
   if (e.target.dataset.followed) { await api(`/api/applications/${e.target.dataset.followed}/followed-up`, { method: "POST" }); toast("Next follow-up in 7 days"); loadApps(); }
 });
@@ -304,7 +311,7 @@ async function loadContacts() {
       ${c.profile_url ? `<a href="${esc(c.profile_url)}" target="_blank" rel="noopener noreferrer">profile ↗</a>` : ""}</div>
     ${c.notes ? `<div class="muted">${esc(c.notes)}</div>` : ""}
     <div class="row"><select data-cstatus="${c.id}">${Object.entries(CSTAT).map(([k, l]) => `<option value="${k}" ${k === c.status ? "selected" : ""}>${l}</option>`).join("")}</select>
-    <button class="ghost small" data-cedit="${c.id}">Edit</button></div></div>`).join("")
+    <button class="ghost small" data-cedit="${c.id}">Edit</button><button class="ghost small" data-refer="${c.id}">🤝 Ask for referral</button></div></div>`).join("")
     : `<p class="muted">No contacts yet.</p>`;
   $("#contacts-list")._data = r.contacts;
 }
@@ -333,7 +340,7 @@ function editContact(c) {
 }
 
 /* ---------- prep ---------- */
-async function loadPrep() {
+async function loadSkillGaps() {
   try {
     const r = await api("/api/jobs/skill-gaps");
     $("#prep-skills").innerHTML = `<h3>Skills to learn next</h3><p class="muted">Most-requested skills you don't list yet, across your top-matching stored jobs.</p>
@@ -366,6 +373,7 @@ async function loadProfile() {
     <label class="tag"><input type="checkbox" name="pref.remote_ok" ${pr.remote_ok ? "checked" : ""} style="width:auto"> remote OK</label></div>
     <div class="row"><button class="primary">Save profile</button></div>`;
   loadSources();
+  loadAutoApplyCard();
 }
 
 $("#profile-form").addEventListener("submit", async (e) => {

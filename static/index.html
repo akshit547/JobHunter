@@ -30,6 +30,7 @@
         <button data-q="Remote backend internships">🌐 Remote backend</button>
         <button data-q="Data science fresher roles in Bengaluru">📊 Data roles, Bengaluru</button>
         <button data-action="share">📋 Paste a hiring post</button>
+        <button data-q="apply to my top 5 matches">🚀 Apply to top 5</button>
         <button data-action="refresh">🔄 Refresh jobs</button>
       </div>
       <form id="chat-form" class="composer" autocomplete="off">
@@ -41,7 +42,9 @@
 
     <!-- APPLICATIONS -->
     <section id="view-apps" class="view" aria-label="Applications">
-      <h2>Applications</h2>
+      <div class="row" style="justify-content:space-between;margin:0"><h2 style="margin:0">Applications</h2>
+        <button class="ghost small" id="stats-btn">📊 Stats</button></div>
+      <div id="stats-panel" class="card" hidden></div>
       <div class="chips scroll" id="status-filter"></div>
       <div id="apps-list" class="list"></div>
       <button class="fab" id="add-app" aria-label="Add application">＋</button>
@@ -58,11 +61,14 @@
     <!-- PREP -->
     <section id="view-prep" class="view" aria-label="Prep">
       <h2>Prep</h2>
-      <div class="card">
-        <h3>Coming in phase 2</h3>
-        <p class="muted">Interview topics per company, a DSA practice log and campus-drive tracking will live here.</p>
+      <div class="chips scroll" id="prep-tabs">
+        <button data-p="interviews" class="on">🎤 Interviews</button><button data-p="dsa">🧩 DSA log</button>
+        <button data-p="drives">🏫 Campus drives</button><button data-p="skills">📚 Skills to learn</button>
       </div>
-      <div class="card" id="prep-skills"></div>
+      <div id="prep-interviews" class="prep-pane"></div>
+      <div id="prep-dsa" class="prep-pane" hidden></div>
+      <div id="prep-drives" class="prep-pane" hidden></div>
+      <div class="card prep-pane" id="prep-skills" hidden></div>
     </section>
 
     <!-- PROFILE -->
@@ -73,6 +79,7 @@
         <p class="muted" id="resume-status">No resume uploaded yet.</p>
         <label class="btn">Upload PDF<input type="file" id="resume-file" accept="application/pdf" hidden></label>
       </div>
+      <div class="card" id="autoapply-card"></div>
       <form id="profile-form" class="card form"></form>
       <div class="card">
         <h3>Job sources</h3>
@@ -92,5 +99,6 @@
   <dialog id="modal"><form method="dialog" id="modal-body"></form></dialog>
   <div id="toast" role="status"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/phase2.js"></script>
 </body>
 </html>

@@ -1,0 +1,27 @@
+{
+ "jobs": [
+  {
+   "id": 501,
+   "url": "https://example.com/remotive/501",
+   "title": "Junior Backend Engineer (Node.js)",
+   "company_name": "Driftwood (sample)",
+   "category": "Software Development",
+   "job_type": "full_time",
+   "publication_date": "2026-12-10T00:00:00",
+   "candidate_required_location": "Worldwide",
+   "salary": "",
+   "description": "<p>Node.js, TypeScript, MongoDB, AWS. Entry level.</p>"
+  },
+  {
+   "id": 502,
+   "url": "https://example.com/remotive/502",
+   "title": "Junior Data Engineer",
+   "company_name": "Driftwood (sample)",
+   "category": "Data",
+   "job_type": "full_time",
+   "publication_date": "2026-12-10T00:00:00",
+   "candidate_required_location": "USA Only",
+   "description": "<p>Airflow, SQL, Spark.</p>"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "company": {
+  "name": "Tarang Systems (sample)",
+  "ats": "smartrecruiters",
+  "token": "TarangSample"
+ },
+ "payload": {
+  "content": [
+   {
+    "id": "sr-1",
+    "name": "Associate Software Engineer",
+    "releasedDate": "2026-12-09T00:00:00Z",
+    "location": {
+     "city": "Chennai",
+     "region": "TN",
+     "country": "in",
+     "remote": false
+    },
+    "experienceLevel": {
+     "id": "entry_level",
+     "label": "Entry Level"
+    },
+    "typeOfEmployment": {
+     "label": "Full-time"
+    },
+    "function": {
+     "label": "Software Engineering"
+    },
+    "department": {
+     "label": "Java Spring Boot platform"
+    }
+   }
+  ]
+ }
+}

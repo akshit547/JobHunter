@@ -1,0 +1,39 @@
+{
+ "jobs": [
+  {
+   "title": "Graduate Software Engineer",
+   "excerpt": "Go and Kubernetes",
+   "companyName": "Lumen Ridge (sample)",
+   "employmentType": "Full Time",
+   "seniority": [
+    "Entry-level"
+   ],
+   "locationRestrictions": [
+    "India",
+    "Singapore"
+   ],
+   "minSalary": 600000,
+   "maxSalary": 900000,
+   "currency": "INR",
+   "description": "<p>Golang microservices, Kubernetes, PostgreSQL, gRPC. New grads welcome.</p>",
+   "pubDate": 1765300000,
+   "expiryDate": 1767900000,
+   "applicationLink": "https://example.com/apply/h1",
+   "guid": "https://example.com/himalayas/h1"
+  },
+  {
+   "title": "Senior Product Designer",
+   "excerpt": "Figma",
+   "companyName": "Lumen Ridge (sample)",
+   "employmentType": "Full Time",
+   "seniority": [
+    "Senior"
+   ],
+   "locationRestrictions": [],
+   "description": "Figma",
+   "pubDate": 1765300000,
+   "applicationLink": "https://example.com/apply/h2",
+   "guid": "https://example.com/himalayas/h2"
+  }
+ ]
+}

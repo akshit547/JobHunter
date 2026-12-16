@@ -1,0 +1,113 @@
+# Employers with India offices whose public ATS job boards JobPilot reads.
+# ats: greenhouse | lever | ashby | smartrecruiters ; token = the board id in the public API URL.
+# verified: set by `python scripts/verify_companies.py` (board reachable AND lists >=1 India job).
+# Unverified entries are still queried; failures are logged and skipped, never fatal.
+# Add your own: find the board token in the company's careers URL, e.g.
+#   boards.greenhouse.io/<token>, jobs.lever.co/<token>, jobs.ashbyhq.com/<token>, jobs.smartrecruiters.com/<token>
+companies:
+  # --- Greenhouse
+  - {name: Postman, ats: greenhouse, token: postman}
+  - {name: PhonePe, ats: greenhouse, token: phonepe}
+  - {name: BrowserStack, ats: greenhouse, token: browserstack}
+  - {name: Rubrik, ats: greenhouse, token: rubrik}
+  - {name: Databricks, ats: greenhouse, token: databricks}
+  - {name: Stripe, ats: greenhouse, token: stripe}
+  - {name: MongoDB, ats: greenhouse, token: mongodb}
+  - {name: Okta, ats: greenhouse, token: okta}
+  - {name: Samsara, ats: greenhouse, token: samsara}
+  - {name: Coinbase, ats: greenhouse, token: coinbase}
+  - {name: GitLab, ats: greenhouse, token: gitlab}
+  - {name: Elastic, ats: greenhouse, token: elastic}
+  - {name: Twilio, ats: greenhouse, token: twilio}
+  - {name: Druva, ats: greenhouse, token: druva}
+  - {name: Groww, ats: greenhouse, token: groww}
+  - {name: InMobi, ats: greenhouse, token: inmobi}
+  - {name: Cohesity, ats: greenhouse, token: cohesity}
+  - {name: Celonis, ats: greenhouse, token: celonis}
+  - {name: Netskope, ats: greenhouse, token: netskope}
+  - {name: Mindtickle, ats: greenhouse, token: mindtickle}
+  - {name: Innovaccer, ats: greenhouse, token: innovaccer}
+  - {name: HackerRank, ats: greenhouse, token: hackerrank}
+  - {name: Chargebee, ats: greenhouse, token: chargebee}
+  - {name: Glean, ats: greenhouse, token: gleanwork}
+  - {name: Pure Storage, ats: greenhouse, token: purestorage}
+  - {name: Datadog, ats: greenhouse, token: datadog}
+  - {name: Anthropic, ats: greenhouse, token: anthropic}
+  - {name: Thoughtworks, ats: greenhouse, token: thoughtworks}
+  - {name: Fivetran, ats: greenhouse, token: fivetran}
+  - {name: Sumo Logic, ats: greenhouse, token: sumologic}
+  - {name: Razorpay, ats: greenhouse, token: razorpaysoftwareprivatelimited}
+  - {name: Dream Sports, ats: greenhouse, token: dreamsports}
+  - {name: Zscaler, ats: greenhouse, token: zscaler}
+  - {name: Airbnb, ats: greenhouse, token: airbnb}
+  - {name: Cloudflare, ats: greenhouse, token: cloudflare}
+  - {name: Confluent, ats: greenhouse, token: confluent}
+  - {name: Nutanix, ats: greenhouse, token: nutanix}
+  - {name: Toast, ats: greenhouse, token: toast}
+  - {name: Grafana Labs, ats: greenhouse, token: grafanalabs}
+  - {name: CleverTap, ats: greenhouse, token: clevertap}
+  - {name: Sprinklr, ats: greenhouse, token: sprinklr}
+  - {name: Agoda, ats: greenhouse, token: agoda}
+  - {name: Zeta, ats: greenhouse, token: zeta}
+  - {name: Turing, ats: greenhouse, token: turing}
+  - {name: Hasura, ats: greenhouse, token: hasura}
+  - {name: Rippling, ats: greenhouse, token: rippling}
+  - {name: Uber Freight, ats: greenhouse, token: uberfreight}
+  - {name: Lyft, ats: greenhouse, token: lyft}
+  # --- Lever
+  - {name: CRED, ats: lever, token: cred}
+  - {name: Meesho, ats: lever, token: meesho}
+  - {name: Paytm, ats: lever, token: paytm}
+  - {name: CleverTap (Lever), ats: lever, token: clevertap}
+  - {name: Plivo, ats: lever, token: plivo}
+  - {name: Hevo Data, ats: lever, token: hevodata}
+  - {name: Spinny, ats: lever, token: spinny}
+  - {name: Khatabook, ats: lever, token: khatabook}
+  - {name: Unacademy, ats: lever, token: unacademy}
+  - {name: Upstox, ats: lever, token: upstox}
+  - {name: FamPay, ats: lever, token: fampay}
+  - {name: Atlassian, ats: lever, token: atlassian}
+  - {name: Jupiter, ats: lever, token: jupiter}
+  - {name: Zeta (Lever), ats: lever, token: zeta}
+  - {name: Whatfix, ats: lever, token: whatfix}
+  - {name: HighRadius, ats: lever, token: highradius}
+  - {name: Rapido, ats: lever, token: rapido}
+  - {name: Acko, ats: lever, token: acko}
+  - {name: Shiprocket, ats: lever, token: shiprocket}
+  - {name: Dunzo, ats: lever, token: dunzo}
+  - {name: Mindtickle (Lever), ats: lever, token: mindtickle}
+  - {name: Palantir, ats: lever, token: palantir}
+  - {name: Freshworks (Lever), ats: lever, token: freshworks}
+  - {name: Sarvam AI (Lever), ats: lever, token: sarvam}
+  # --- Ashby
+  - {name: Zepto, ats: ashby, token: zepto}
+  - {name: Deel, ats: ashby, token: deel}
+  - {name: Notion, ats: ashby, token: notion}
+  - {name: OpenAI, ats: ashby, token: openai}
+  - {name: Perplexity, ats: ashby, token: perplexity}
+  - {name: Atlan, ats: ashby, token: atlan}
+  - {name: Supabase, ats: ashby, token: supabase}
+  - {name: Replit, ats: ashby, token: replit}
+  - {name: Sarvam AI, ats: ashby, token: sarvam}
+  - {name: Groww (Ashby), ats: ashby, token: groww}
+  - {name: Rippling (Ashby), ats: ashby, token: rippling}
+  - {name: Confluent (Ashby), ats: ashby, token: confluent}
+  - {name: Docker, ats: ashby, token: docker}
+  - {name: Cohere, ats: ashby, token: cohere}
+  - {name: Razorpay (Ashby), ats: ashby, token: razorpay}
+  # --- SmartRecruiters
+  - {name: Visa, ats: smartrecruiters, token: Visa}
+  - {name: Bosch, ats: smartrecruiters, token: BoschGroup}
+  - {name: ServiceNow, ats: smartrecruiters, token: ServiceNow}
+  - {name: Western Digital, ats: smartrecruiters, token: WesternDigital}
+  - {name: NielsenIQ, ats: smartrecruiters, token: NielsenIQ}
+  - {name: Experian, ats: smartrecruiters, token: Experian}
+  - {name: Ubisoft, ats: smartrecruiters, token: Ubisoft2}
+  - {name: Freshworks, ats: smartrecruiters, token: Freshworks}
+  - {name: Sanofi, ats: smartrecruiters, token: Sanofi}
+  - {name: Publicis Sapient, ats: smartrecruiters, token: PublicisSapient}
+  - {name: Delivery Hero, ats: smartrecruiters, token: DeliveryHero}
+  - {name: AVEVA, ats: smartrecruiters, token: AVEVA}
+  - {name: Equinix, ats: smartrecruiters, token: Equinix}
+  - {name: Wipro, ats: smartrecruiters, token: Wipro}
+  - {name: Square Yards, ats: smartrecruiters, token: SquareYards}

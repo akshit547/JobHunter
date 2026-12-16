@@ -47,6 +47,7 @@ CREATE TABLE IF NOT EXISTS jobs (
     also_on TEXT DEFAULT '[]',
     skills TEXT DEFAULT '[]',
     embedding BLOB,
+    emb_model TEXT DEFAULT '',
     fetched_at TEXT DEFAULT (datetime('now')),
     active INTEGER DEFAULT 1
 );

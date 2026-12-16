@@ -1,0 +1,51 @@
+{
+ "company": {
+  "name": "Nimbus Labs (sample)",
+  "ats": "greenhouse",
+  "token": "nimbus-sample"
+ },
+ "payload": {
+  "jobs": [
+   {
+    "id": 101,
+    "title": "Software Engineer Intern (Backend)",
+    "absolute_url": "https://example.com/nimbus/101",
+    "location": {
+     "name": "Bengaluru, Karnataka, India"
+    },
+    "updated_at": "2026-12-10T10:00:00Z",
+    "content": "&lt;p&gt;Join our platform team as an intern. You will build REST APIs in &lt;b&gt;Python&lt;/b&gt; and &lt;b&gt;FastAPI&lt;/b&gt;, write SQL against PostgreSQL, use Git and Docker. Knowledge of data structures and algorithms required. Open to 2026/2027 graduates. Stipend provided.&lt;/p&gt;"
+   },
+   {
+    "id": 102,
+    "title": "Senior Staff Engineer",
+    "absolute_url": "https://example.com/nimbus/102",
+    "location": {
+     "name": "Bengaluru, India"
+    },
+    "updated_at": "2026-12-01T10:00:00Z",
+    "content": "8+ years of experience with Java"
+   },
+   {
+    "id": 103,
+    "title": "Graduate Engineer - Data",
+    "absolute_url": "https://example.com/nimbus/103",
+    "location": {
+     "name": "Indianapolis, Indiana"
+    },
+    "updated_at": "2026-12-01T10:00:00Z",
+    "content": "Python, SQL"
+   },
+   {
+    "id": 104,
+    "title": "Data Analyst Intern",
+    "absolute_url": "https://example.com/nimbus/104",
+    "location": {
+     "name": "Hyderabad"
+    },
+    "updated_at": "2026-12-12T10:00:00Z",
+    "content": "&lt;p&gt;Work with Excel, SQL, Power BI and Python (Pandas). Strong statistics basics.&lt;/p&gt;"
+   }
+  ]
+ }
+}

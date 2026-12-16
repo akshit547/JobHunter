@@ -1,0 +1,43 @@
+{
+ "company": {
+  "name": "Orbitly (sample)",
+  "ats": "ashby",
+  "token": "orbitly-sample"
+ },
+ "payload": {
+  "jobs": [
+   {
+    "id": "ash-1",
+    "title": "Machine Learning Intern",
+    "location": "Remote",
+    "secondaryLocations": [
+     {
+      "location": "Gurugram"
+     }
+    ],
+    "isRemote": true,
+    "employmentType": "Intern",
+    "jobUrl": "https://example.com/orbitly/ash-1",
+    "publishedAt": "2026-12-11T00:00:00Z",
+    "descriptionPlain": "Train models with PyTorch and scikit-learn. Python, NumPy, Pandas. NLP or LLM experience is a plus.",
+    "address": {
+     "postalAddress": {
+      "addressCountry": "India"
+     }
+    },
+    "isListed": true
+   },
+   {
+    "id": "ash-2",
+    "title": "Account Executive",
+    "location": "London",
+    "isRemote": false,
+    "employmentType": "FullTime",
+    "jobUrl": "https://example.com/orbitly/ash-2",
+    "publishedAt": "2026-12-01T00:00:00Z",
+    "descriptionPlain": "Sales, 5+ years",
+    "isListed": true
+   }
+  ]
+ }
+}

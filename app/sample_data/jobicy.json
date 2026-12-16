@@ -1,0 +1,21 @@
+{
+ "jobs": [
+  {
+   "id": 701,
+   "url": "https://example.com/jobicy/701",
+   "jobTitle": "Entry Level DevOps Engineer",
+   "companyName": "Cloudnest (sample)",
+   "jobIndustry": [
+    "DevOps"
+   ],
+   "jobType": [
+    "full-time"
+   ],
+   "jobGeo": "APAC",
+   "jobLevel": "Entry",
+   "jobExcerpt": "Linux, Docker, Kubernetes, CI/CD, AWS",
+   "jobDescription": "<p>Linux, Docker, Kubernetes, Terraform, CI/CD, AWS.</p>",
+   "pubDate": "2026-12-09 10:00:00"
+  }
+ ]
+}

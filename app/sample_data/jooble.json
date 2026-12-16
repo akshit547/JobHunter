@@ -1,0 +1,17 @@
+{
+ "totalCount": 1,
+ "jobs": [
+  {
+   "id": 9001,
+   "title": "Python Developer Intern",
+   "location": "Jaipur",
+   "snippet": "Django, REST APIs, MySQL. Stipend 15k.",
+   "salary": "\u20b915,000 per month",
+   "source": "examplejobs.in",
+   "type": "Internship",
+   "link": "https://example.com/jooble/9001",
+   "company": "Rangmanch Digital (sample)",
+   "updated": "2026-12-12T00:00:00"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+# Optional: local semantic embeddings. Without these JobPilot uses a built-in TF-IDF model.
+sentence-transformers>=3.0

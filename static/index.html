@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f111a">
+  <meta name="description" content="JobPilot - personal AI job-search assistant">
+  <title>JobPilot</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">✈</span> JobPilot</div>
+    <div class="top-actions">
+      <span id="llm-pill" class="pill" title="LLM provider">…</span>
+      <button id="install-btn" class="ghost small" hidden>Install</button>
+    </div>
+  </header>
+
+  <main id="views">
+    <!-- HOME: chat -->
+    <section id="view-home" class="view active" aria-label="Home">
+      <div id="reminders" class="reminders" hidden></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="chips" id="quick-chips">
+        <button data-q="Find internships that match my profile">🎯 Matches for me</button>
+        <button data-q="Remote backend internships">🌐 Remote backend</button>
+        <button data-q="Data science fresher roles in Bengaluru">📊 Data roles, Bengaluru</button>
+        <button data-action="share">📋 Paste a hiring post</button>
+        <button data-action="refresh">🔄 Refresh jobs</button>
+      </div>
+      <form id="chat-form" class="composer" autocomplete="off">
+        <button type="button" id="share-btn" class="icon" title="Paste a hiring post" aria-label="Paste a hiring post">＋</button>
+        <textarea id="chat-input" rows="1" placeholder="Ask for jobs, or paste a hiring post…" aria-label="Message"></textarea>
+        <button type="submit" class="send" aria-label="Send">➤</button>
+      </form>
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section id="view-apps" class="view" aria-label="Applications">
+      <h2>Applications</h2>
+      <div class="chips scroll" id="status-filter"></div>
+      <div id="apps-list" class="list"></div>
+      <button class="fab" id="add-app" aria-label="Add application">＋</button>
+    </section>
+
+    <!-- REFERRALS -->
+    <section id="view-refs" class="view" aria-label="Referrals">
+      <h2>Referrals</h2>
+      <p class="muted">People who can refer you. Contacts found in shared hiring posts land here automatically.</p>
+      <div id="contacts-list" class="list"></div>
+      <button class="fab" id="add-contact" aria-label="Add contact">＋</button>
+    </section>
+
+    <!-- PREP -->
+    <section id="view-prep" class="view" aria-label="Prep">
+      <h2>Prep</h2>
+      <div class="card">
+        <h3>Coming in phase 2</h3>
+        <p class="muted">Interview topics per company, a DSA practice log and campus-drive tracking will live here.</p>
+      </div>
+      <div class="card" id="prep-skills"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view" aria-label="Profile">
+      <h2>Profile</h2>
+      <div class="card">
+        <h3>Resume</h3>
+        <p class="muted" id="resume-status">No resume uploaded yet.</p>
+        <label class="btn">Upload PDF<input type="file" id="resume-file" accept="application/pdf" hidden></label>
+      </div>
+      <form id="profile-form" class="card form"></form>
+      <div class="card">
+        <h3>Job sources</h3>
+        <div id="sources"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Main">
+    <button data-view="home" class="active"><span>💬</span>Home</button>
+    <button data-view="apps"><span>📌</span>Applications</button>
+    <button data-view="refs"><span>🤝</span>Referrals</button>
+    <button data-view="prep"><span>🧠</span>Prep</button>
+    <button data-view="profile"><span>👤</span>Profile</button>
+  </nav>
+
+  <dialog id="modal"><form method="dialog" id="modal-body"></form></dialog>
+  <div id="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

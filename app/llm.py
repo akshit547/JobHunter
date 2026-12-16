@@ -41,7 +41,8 @@ GUARD = (
 def provider() -> str:
     s = config.settings
     p = s.llm_provider
-    keys = {"anthropic": s.anthropic_key, "openai": s.openai_key, "groq": s.groq_key, "gemini": s.gemini_key}
+    # anthropic may run without a key in .env: the SDK also picks up an `ant auth login` profile
+    keys = {"openai": s.openai_key, "groq": s.groq_key, "gemini": s.gemini_key}
     if p in keys and not keys[p]:
         return "mock"  # configured but no key -> mock
     if p not in DEFAULT_MODELS:
@@ -93,7 +94,8 @@ def extract_json(prompt: str, system: str = GUARD) -> dict[str, Any] | None:
 def _anthropic(prompt: str, system: str, max_tokens: int) -> str | None:
     import anthropic
 
-    client = anthropic.Anthropic(api_key=config.settings.anthropic_key)
+    key = config.settings.anthropic_key
+    client = anthropic.Anthropic(api_key=key) if key else anthropic.Anthropic()  # zero-arg: env var or `ant auth login`
     m = model()
     kwargs: dict[str, Any] = dict(
         model=m,

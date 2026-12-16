@@ -21,4 +21,4 @@ fi
 PORT=$(grep -E '^PORT=' .env | cut -d= -f2 || true); PORT=${PORT:-8000}
 if [ "${1:-}" = "test" ]; then exec .venv/bin/pytest -q; fi
 echo "JobPilot running at http://localhost:${PORT}  (Ctrl+C to stop)"
-exec .venv/bin/uvicorn app.main:app --host 0.0.0.0 --port "$PORT"
+exec .venv/bin/uvicorn app.main:app --host "${HOST:-127.0.0.1}" --port "$PORT"
